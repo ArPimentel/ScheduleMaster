@@ -1,0 +1,24 @@
+# Front-end (Vue / Node)
+node_modules/
+frontend/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Back-end (Java / Maven)
+target/
+*.class
+
+# Environnement local — ne jamais committer d'identifiants
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Système
+.DS_Store
+Thumbs.db
