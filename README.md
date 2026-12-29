@@ -1,10 +1,26 @@
 # ScheduleMaster
 
-Application de gestion de tâches (« Mes Todos ») : créer des listes,
-ajouter / modifier / supprimer des tâches avec date de fin, et filtrer
-l'affichage des tâches terminées. Projet d'apprentissage full-stack,
-accompagné de ses documents de conception (dictionnaire de données,
-MCD / MLD / MPD et maquettes en PDF à la racine du dépôt).
+Organiser ses tâches par liste pour savoir quoi faire ensuite.
+
+**Démo publique** : https://arpimentel.github.io/portfolio/schedule-master/ (données d'exemple dans le navigateur ; le back Spring Boot se lance en local, voir plus bas).
+
+## Ce que l'utilisateur peut faire
+
+- Créer une liste pour séparer le travail, la maison et les projets.
+- Ajouter une tâche avec une date pour ne pas rater une échéance.
+- Modifier une tâche pour corriger un titre, une description ou une date.
+- Cocher une tâche terminée pour voir ce qui reste à faire.
+- Afficher ou masquer les tâches terminées pour garder une vue claire.
+- Supprimer une tâche pour retirer ce qui ne sert plus.
+
+## Parties du projet
+
+- Utiliser le front Vue.js dans `frontend/` pour gérer les listes à l'écran.
+- Utiliser le back Spring Boot dans `backend/` pour enregistrer listes et tâches.
+- Utiliser PostgreSQL pour garder les données entre deux visites.
+
+Documents de conception à la racine : dictionnaire de données, MCD / MLD / MPD
+et maquettes en PDF.
 
 ## Stack
 
@@ -32,11 +48,16 @@ Prérequis : JDK 17, PostgreSQL, Node.js et npm.
 
 ```bash
 # 1. Base de données : créer la base et les tables (voir requetesSQL.sql)
-# 2. Back-end
+
+# 2. Back-end (port 8080) — identifiants en variables d'environnement,
+#    jamais en dur dans le code (voir .env.example)
+export DB_URL=jdbc:postgresql://localhost:5432/library
+export DB_USERNAME=postgres
+export DB_PASSWORD=<mot de passe local>
 cd backend
 ./mvnw spring-boot:run
 
-# 3. Front-end (dans un autre terminal)
+# 3. Front-end (dans un autre terminal) — appelle l'API sur http://localhost:8080
 cd frontend
 npm install
 npm run serve
@@ -58,18 +79,7 @@ backend/src/main/java/com/ScheduleMaster/todo/
 
 ## État du projet
 
-Prototype d'apprentissage, pas une application de production :
-
-- Le front-end appelle `http://localhost:3000` (format type json-server,
-  voir `frontend/bdd.json`) alors que le back-end Spring Boot écoute par
-  défaut sur le port 8080 : le branchement front ↔ back reste à harmoniser.
-- La configuration de la base de données est codée en dur dans
-  `AppConfig.java` ; à externaliser (variables d'environnement) avant tout
-  usage réel, et ne jamais committer d'identifiants réels.
-- Le fichier `backend/_gitignore` est mal nommé (underscore) et donc
-  inactif ; un `.gitignore` racine a été ajouté. Les dossiers déjà suivis
-  par Git (`.idea/`, `backend/target/`) restent suivis tant qu'ils ne sont
-  pas retirés explicitement de l'index.
-- Les fonctions annoncées au départ (profils, calendrier avec alarmes,
-  invitations, activités des enfants) ne sont pas implémentées : seul le
-  périmètre listes + tâches ci-dessus existe dans le code.
+Prototype d'apprentissage full-stack, pas une application de production.
+Le périmètre réel : listes + tâches ci-dessus. Les fonctions annoncées au
+départ (profils, calendrier avec alarmes, invitations, activités des
+enfants) ne sont pas implémentées.

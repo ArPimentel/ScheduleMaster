@@ -20,7 +20,6 @@
 export default {
     name: 'ModifierTodo',
     data() {
-        console.log("data")
         return {
             updatedTodo: {
                 nom: this.nom,
@@ -39,7 +38,6 @@ export default {
     },
     computed: {
         formValid() {
-            console.log("PRUEBA DE FORMULAIRE")
             if(this.updatedTodo.nom !== '' && this.updatedTodo.description !== '' && this.updatedTodo.liste_id !== 0) {
                 return true;
             } else {
@@ -49,14 +47,10 @@ export default {
     },
     methods: {
         updateTodo() {
-            console.log("HOLA")
             this.$emit('update-todo', {
                 ...this.updatedTodo
             });
             
-        },
-        changeDisplayState() {
-        this.displayFlex = !this.displayFlex
         },
         cancelModif(){
             this.$emit('cancel-modif');
@@ -65,44 +59,3 @@ export default {
 
 }
 </script>
-
-<style>
-
-.form-todo-update{
-    background-color: white;
-    border-radius: 8px;
-
-}
-.update-todo-form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-}
-.update-button, .cancel-button {
-    padding: 5px 20px;
-    color: white;
-    border-radius: 3px;
-}
-.update-button {
-    background-color: blueviolet;
-    border: 1px solid blueviolet;
-}
-
-.cancel-button {
-    background-color: grey;
-    border: 1px solid grey;
-    margin-right: 10px;
-}
-.update-todo-form input, textarea, select {
-    border-radius: 5px;
-    padding: 10px;
-    border: 1px solid grey;
-    width: 200px;
-    opacity: 0.6;
-    
-}
-
-</style>

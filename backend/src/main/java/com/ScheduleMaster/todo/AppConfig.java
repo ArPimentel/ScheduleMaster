@@ -15,9 +15,9 @@ public class AppConfig {
     public DataSource library() {
         DriverManagerDataSource library = new DriverManagerDataSource();
         library.setDriverClassName("org.postgresql.Driver");
-        library.setUrl("jdbc:postgresql://localhost:5432/library");
-        library.setUsername("postgres");
-        library.setPassword("0606");
+        library.setUrl(System.getenv().getOrDefault("DB_URL", "jdbc:postgresql://localhost:5432/library"));
+        library.setUsername(System.getenv().getOrDefault("DB_USERNAME", "postgres"));
+        library.setPassword(System.getenv().getOrDefault("DB_PASSWORD", ""));
         return library;
     }
 
