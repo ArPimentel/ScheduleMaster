@@ -2,7 +2,7 @@
 
 Organiser ses tâches par liste pour savoir quoi faire ensuite.
 
-**Démo publique** : https://arpimentel.github.io/portfolio/schedule-master/ (données d'exemple dans le navigateur ; le back Spring Boot se lance en local, voir plus bas).
+**Démo publique** : https://arpimentel.github.io/portfolio/assets/schedule-master/ (données d'exemple dans le navigateur ; le back Spring Boot se lance en local, voir plus bas).
 
 ## Ce que l'utilisateur peut faire
 
