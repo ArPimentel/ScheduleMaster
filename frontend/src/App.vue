@@ -9,7 +9,7 @@
 
     <main class="layout">
       <aside class="panel side">
-        <p class="eyebrow">Bonjour Arturo</p>
+        <p class="eyebrow">Bienvenue</p>
         <h1>Quoi faire<br>ensuite ?</h1>
         <div class="progress"><div class="bar" :style="{width: progression + '%'}"></div></div>
         <p class="muted">{{ terminees }} / {{ todos.length }} tâches terminées · {{ progression }}%</p>
