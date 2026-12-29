@@ -1,10 +1,11 @@
 # ScheduleMaster
 
-Organiser ses tâches par liste pour savoir quoi faire ensuite.
+Je range mes tâches par liste pour savoir quoi faire ensuite, sans me
+perdre dans une longue liste unique.
 
 **Démo publique** : https://arpimentel.github.io/portfolio/assets/schedule-master/ (données d'exemple dans le navigateur ; le back Spring Boot se lance en local, voir plus bas).
 
-## Ce que l'utilisateur peut faire
+## Ce que tu peux faire
 
 - Créer une liste pour séparer le travail, la maison et les projets.
 - Ajouter une tâche avec une date pour ne pas rater une échéance.
@@ -15,9 +16,9 @@ Organiser ses tâches par liste pour savoir quoi faire ensuite.
 
 ## Parties du projet
 
-- Utiliser le front Vue.js dans `frontend/` pour gérer les listes à l'écran.
-- Utiliser le back Spring Boot dans `backend/` pour enregistrer listes et tâches.
-- Utiliser PostgreSQL pour garder les données entre deux visites.
+- Le front Vue.js, dans `frontend/`, affiche et gère les listes à l'écran.
+- Le back Spring Boot, dans `backend/`, enregistre les listes et les tâches.
+- PostgreSQL conserve les données entre deux visites.
 
 Documents de conception à la racine : dictionnaire de données, MCD / MLD / MPD
 et maquettes en PDF.
@@ -79,7 +80,7 @@ backend/src/main/java/com/ScheduleMaster/todo/
 
 ## État du projet
 
-Prototype d'apprentissage full-stack, pas une application de production.
-Le périmètre réel : listes + tâches ci-dessus. Les fonctions annoncées au
-départ (profils, calendrier avec alarmes, invitations, activités des
-enfants) ne sont pas implémentées.
+Je l'ai construit pour apprendre le full-stack, ce n'est pas une application
+de production. Aujourd'hui, je gère les listes et les tâches décrites
+ci-dessus. Je n'ai pas ajouté les profils, le calendrier avec alarmes, les
+invitations ni les activités des enfants.
